@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laiks Exam NS Term 3 Visible Light Planet Earth</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .quiz-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 800px;
+            box-sizing: border-box;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 0.5em;
+        }
+        h2 {
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 1.5em;
+            color: #4b5563;
+        }
+        .question-wrapper {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            border-left: 5px solid #60a5fa;
+            transition: transform 0.2s ease-in-out;
+        }
+        .question-wrapper:hover {
+            transform: translateY(-3px);
+        }
+        .question {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .options li {
+            background-color: #e2e8f0;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        .options li:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.01);
+        }
+        .options li.selected {
+            background-color: #93c5fd;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+        #submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #submit:hover {
+            background-color: #1c52a0;
+            transform: translateY(-2px);
+        }
+        #results {
+            margin-top: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+        }
+        .correct {
+            color: #15803d;
+        }
+        .incorrect {
+            color: #b91c1c;
+        }
+        .options li.correct-answer {
+            background-color: #a7f3d0;
+        }
+        .options li.incorrect-selection {
+            background-color: #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Laiks Exam NS Term 3</h1>
+        <h2>Visible Light and Planet Earth 50 Questions</h2>
+        <div id="quiz"></div>
+        <button id="submit">Submit Answers</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const quizData = {
+            "questions": [
+                {
+                    "questionNumber": 1,
+                    "question": "Light travels in what kind of path, which explains why you can't see around corners?",
+                    "answerOptions": [
+                        { "text": "Curved lines", "isCorrect": false },
+                        { "text": "Bent lines", "isCorrect": false },
+                        { "text": "Straight lines", "isCorrect": true },
+                        { "text": "Wavy lines", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 2,
+                    "question": "What is the term for light that has changed direction after hitting a surface?",
+                    "answerOptions": [
+                        { "text": "Refraction", "isCorrect": false },
+                        { "text": "Absorption", "isCorrect": false },
+                        { "text": "Reflection", "isCorrect": true },
+                        { "text": "Dispersion", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 3,
+                    "question": "What is an opaque object?",
+                    "answerOptions": [
+                        { "text": "An object that allows all light to pass through.", "isCorrect": false },
+                        { "text": "An object that allows some light to pass through.", "isCorrect": false },
+                        { "text": "An object that does not allow light to travel through it.", "isCorrect": true },
+                        { "text": "An object that only reflects blue light.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 4,
+                    "question": "What happens to the shadow of an opaque object when the light source is moved closer to the object?",
+                    "answerOptions": [
+                        { "text": "The shadow becomes smaller.", "isCorrect": false },
+                        { "text": "The shadow becomes larger.", "isCorrect": true },
+                        { "text": "The shadow disappears.", "isCorrect": false },
+                        { "text": "The shadow stays the same size.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 5,
+                    "question": "Which term describes a material like clear glass or clean water?",
+                    "answerOptions": [
+                        { "text": "Opaque object", "isCorrect": false },
+                        { "text": "Translucent object", "isCorrect": false },
+                        { "text": "Transparent object", "isCorrect": true },
+                        { "text": "Reflective object", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 6,
+                    "question": "What is the spectrum of visible light?",
+                    "answerOptions": [
+                        { "text": "The reflection of light off a mirror.", "isCorrect": false },
+                        { "text": "The movement of light through water.", "isCorrect": false },
+                        { "text": "The full collection of colours that make up white light.", "isCorrect": true },
+                        { "text": "The bending of light through an opaque object.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 7,
+                    "question": "What happens when white light passes through a triangular prism?",
+                    "answerOptions": [
+                        { "text": "It is reflected back as white light.", "isCorrect": false },
+                        { "text": "It is absorbed by the prism.", "isCorrect": false },
+                        { "text": "It is dispersed into the seven colours of the rainbow.", "isCorrect": true },
+                        { "text": "It speeds up significantly.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 8,
+                    "question": "Which colour in the visible light spectrum has the shortest wavelength and highest frequency?",
+                    "answerOptions": [
+                        { "text": "Red", "isCorrect": false },
+                        { "text": "Yellow", "isCorrect": false },
+                        { "text": "Violet", "isCorrect": true },
+                        { "text": "Green", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 9,
+                    "question": "Why does a black object appear black?",
+                    "answerOptions": [
+                        { "text": "Because it reflects all frequencies of light.", "isCorrect": false },
+                        { "text": "Because it absorbs all frequencies of light and reflects none.", "isCorrect": true },
+                        { "text": "Because it only reflects blue light.", "isCorrect": false },
+                        { "text": "Because it is transparent.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 10,
+                    "question": "How is the light reflected from a rough surface (like crumpled tin foil)?",
+                    "answerOptions": [
+                        { "text": "It is reflected in the same direction, forming a clear image.", "isCorrect": false },
+                        { "text": "It is scattered in different directions with no regular pattern.", "isCorrect": true },
+                        { "text": "It is absorbed completely.", "isCorrect": false },
+                        { "text": "It is refracted into all the colours of the rainbow.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 11,
+                    "question": "What is the normal in a reflection ray diagram?",
+                    "answerOptions": [
+                        { "text": "The reflected ray.", "isCorrect": false },
+                        { "text": "The incident ray.", "isCorrect": false },
+                        { "text": "An imaginary line perpendicular (90) to the reflective surface.", "isCorrect": true },
+                        { "text": "The light source itself.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 12,
+                    "question": "The angle of incidence is equal to the angle of reflection. What is this principle called?",
+                    "answerOptions": [
+                        { "text": "The Law of Absorption", "isCorrect": false },
+                        { "text": "The Law of Dispersion", "isCorrect": false },
+                        { "text": "The Law of Reflection", "isCorrect": true },
+                        { "text": "The Law of Refraction", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 13,
+                    "question": "What type of light is emitted from a luminous object like the Sun or a light bulb?",
+                    "answerOptions": [
+                        { "text": "Infrared light", "isCorrect": false },
+                        { "text": "Ultraviolet light", "isCorrect": false },
+                        { "text": "Visible light", "isCorrect": true },
+                        { "text": "Reflected light", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 14,
+                    "question": "What is the speed of light in empty space?",
+                    "answerOptions": [
+                        { "text": "About 300 kilometres per hour.", "isCorrect": false },
+                        { "text": "About 30,000 kilometres per second.", "isCorrect": false },
+                        { "text": "About 300,000 kilometres per second.", "isCorrect": true },
+                        { "text": "About 150 million kilometres per second.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 15,
+                    "question": "A wall appears red because it absorbs all frequencies of white light except for the red light, which is...",
+                    "answerOptions": [
+                        { "text": "Absorbed", "isCorrect": false },
+                        { "text": "Scattered", "isCorrect": false },
+                        { "text": "Reflected", "isCorrect": true },
+                        { "text": "Refracted", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 16,
+                    "question": "What percentage of the Earth's surface is covered by water?",
+                    "answerOptions": [
+                        { "text": "1 quarter", "isCorrect": false },
+                        { "text": "Half", "isCorrect": false },
+                        { "text": "3 quarters", "isCorrect": true },
+                        { "text": "All of it", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 17,
+                    "question": "The Earth rotates around its axis. What does this rotation cause?",
+                    "answerOptions": [
+                        { "text": "The change of seasons.", "isCorrect": false },
+                        { "text": "The Sun to rise in the EAST and set in the WEST.", "isCorrect": true },
+                        { "text": "The Moon to change shape.", "isCorrect": false },
+                        { "text": "The movement of plates on Earth.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 18,
+                    "question": "What is the force that pulls objects towards the Earth's surface and keeps us on Earth?",
+                    "answerOptions": [
+                        { "text": "Thrust", "isCorrect": false },
+                        { "text": "Friction", "isCorrect": false },
+                        { "text": "Kinetic energy", "isCorrect": false },
+                        { "text": "Gravity", "isCorrect": true }
+                    ]
+                },
+                {
+                    "questionNumber": 19,
+                    "question": "What is the name for the blanket of air surrounding the Earth?",
+                    "answerOptions": [
+                        { "text": "The Hydrosphere", "isCorrect": false },
+                        { "text": "The Biosphere", "isCorrect": false },
+                        { "text": "The Lithosphere", "isCorrect": false },
+                        { "text": "The Atmosphere", "isCorrect": true }
+                    ]
+                },
+                {
+                    "questionNumber": 20,
+                    "question": "Which gas is a mixture of air in the atmosphere, used by humans and animals to breathe?",
+                    "answerOptions": [
+                        { "text": "Carbon dioxide", "isCorrect": false },
+                        { "text": "Water vapour", "isCorrect": false },
+                        { "text": "Ozone", "isCorrect": false },
+                        { "text": "Oxygen", "isCorrect": true }
+                    ]
+                },
+                {
+                    "questionNumber": 21,
+                    "question": "What process do plants use to make food?",
+                    "answerOptions": [
+                        { "text": "Excretion", "isCorrect": false },
+                        { "text": "Breathing", "isCorrect": false },
+                        { "text": "Photosynthesis", "isCorrect": true },
+                        { "text": "Reproduction", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 22,
+                    "question": "What is the Sun's main role in the solar system?",
+                    "answerOptions": [
+                        { "text": "It orbits around the Earth.", "isCorrect": false },
+                        { "text": "It reflects light from Jupiter.", "isCorrect": false },
+                        { "text": "It is the centre of the solar system.", "isCorrect": true },
+                        { "text": "It causes all planets to freeze.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 23,
+                    "question": "What would happen if the Earth were too far from the Sun?",
+                    "answerOptions": [
+                        { "text": "It would be too hot.", "isCorrect": false },
+                        { "text": "It would be too bright.", "isCorrect": false },
+                        { "text": "It would be too cold.", "isCorrect": true },
+                        { "text": "It would speed up its orbit.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 24,
+                    "question": "How does the Moon produce light?",
+                    "answerOptions": [
+                        { "text": "It makes its own light, like the Sun.", "isCorrect": false },
+                        { "text": "It reflects its light from the Sun.", "isCorrect": true },
+                        { "text": "It reflects light from Earth.", "isCorrect": false },
+                        { "text": "It gets light from the nearest star.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 25,
+                    "question": "What is a meteor known as when it heats up and burns/gets smaller as it goes through the atmosphere?",
+                    "answerOptions": [
+                        { "text": "A comet", "isCorrect": false },
+                        { "text": "An asteroid", "isCorrect": false },
+                        { "text": "A shooting star", "isCorrect": true },
+                        { "text": "A galaxy", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 26,
+                    "question": "What part of a rocket is the PAYLOAD?",
+                    "answerOptions": [
+                        { "text": "The fuel tank.", "isCorrect": false },
+                        { "text": "The engine.", "isCorrect": false },
+                        { "text": "The portion the rocket needs to get to space (e.g., satellite).", "isCorrect": true },
+                        { "text": "The pointy nose cone.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 27,
+                    "question": "How does a rocket generate the thrust to get to space?",
+                    "answerOptions": [
+                        { "text": "By pulling itself with ropes.", "isCorrect": false },
+                        { "text": "By using solar power.", "isCorrect": false },
+                        { "text": "By gases being ejected (pushed out) from the nozzle.", "isCorrect": true },
+                        { "text": "By reflecting sunlight.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 28,
+                    "question": "The pushing force that rockets nozzles produce is called the...",
+                    "answerOptions": [
+                        { "text": "Pull", "isCorrect": false },
+                        { "text": "Gravity", "isCorrect": false },
+                        { "text": "Thrust", "isCorrect": true },
+                        { "text": "Drag", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 29,
+                    "question": "Which gas, necessary for life, is used by plants for photosynthesis?",
+                    "answerOptions": [
+                        { "text": "Oxygen", "isCorrect": false },
+                        { "text": "Nitrogen", "isCorrect": false },
+                        { "text": "Carbon dioxide", "isCorrect": true },
+                        { "text": "Helium", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 30,
+                    "question": "What protects the Earth from harmful sun rays (acting like a filter)?",
+                    "answerOptions": [
+                        { "text": "The Moon", "isCorrect": false },
+                        { "text": "The magnetic field", "isCorrect": false },
+                        { "text": "The Atmosphere", "isCorrect": true },
+                        { "text": "The oceans", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 31,
+                    "question": "What term describes the flow of light that travels to the reflective surface (like the incoming ray)?",
+                    "answerOptions": [
+                        { "text": "Reflected ray", "isCorrect": false },
+                        { "text": "Incident ray", "isCorrect": true },
+                        { "text": "Normal", "isCorrect": false },
+                        { "text": "Light source", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 32,
+                    "question": "Which of these is an example of a translucent object?",
+                    "answerOptions": [
+                        { "text": "Clear window glass", "isCorrect": false },
+                        { "text": "A wooden box", "isCorrect": false },
+                        { "text": "Milky glass", "isCorrect": true },
+                        { "text": "A black pot", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 33,
+                    "question": "When light hits a smooth surface (like a mirror), all the light is reflected in the same direction. What is this called?",
+                    "answerOptions": [
+                        { "text": "Scattered reflection", "isCorrect": false },
+                        { "text": "Regular reflection", "isCorrect": true },
+                        { "text": "Refraction", "isCorrect": false },
+                        { "text": "Absorption", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 34,
+                    "question": "If you view a blue object through red cellophane, what color will the object appear?",
+                    "answerOptions": [
+                        { "text": "Blue", "isCorrect": false },
+                        { "text": "Red", "isCorrect": false },
+                        { "text": "Green", "isCorrect": false },
+                        { "text": "Black (because red cellophane absorbs blue light)", "isCorrect": true }
+                    ]
+                },
+                {
+                    "questionNumber": 35,
+                    "question": "The moon is always a sphere shape, but its appearance changes. Why?",
+                    "answerOptions": [
+                        { "text": "The moon changes size.", "isCorrect": false },
+                        { "text": "The Earths shadow covers it.", "isCorrect": false },
+                        { "text": "Because of the way it reflects the light from the Sun.", "isCorrect": true },
+                        { "text": "It burns its own light at night.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 36,
+                    "question": "What is the primary source of energy for life on Earth?",
+                    "answerOptions": [
+                        { "text": "The Moon", "isCorrect": false },
+                        { "text": "Fire", "isCorrect": false },
+                        { "text": "Electricity", "isCorrect": false },
+                        { "text": "The Sun", "isCorrect": true }
+                    ]
+                },
+                {
+                    "questionNumber": 37,
+                    "question": "Which planet is NOT one of the 8 planets in our Solar System?",
+                    "answerOptions": [
+                        { "text": "Mars", "isCorrect": false },
+                        { "text": "Pluto", "isCorrect": true },
+                        { "text": "Saturn", "isCorrect": false },
+                        { "text": "Earth", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 38,
+                    "question": "What is the term for light that is absorbed by a material?",
+                    "answerOptions": [
+                        { "text": "The light travels to the material and is unable to travel any further.", "isCorrect": true },
+                        { "text": "The light reflects off the material.", "isCorrect": false },
+                        { "text": "The light travels through the material.", "isCorrect": false },
+                        { "text": "The light is scattered in different directions.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 39,
+                    "question": "When light enters a droplet of water and changes direction, this is called...",
+                    "answerOptions": [
+                        { "text": "Dispersion", "isCorrect": false },
+                        { "text": "Reflection", "isCorrect": false },
+                        { "text": "Refraction", "isCorrect": true },
+                        { "text": "Absorption", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 40,
+                    "question": "The main component of the Earth's water that is mostly ocean/sea is:",
+                    "answerOptions": [
+                        { "text": "Freshwater", "isCorrect": false },
+                        { "text": "Salt water", "isCorrect": true },
+                        { "text": "Groundwater", "isCorrect": false },
+                        { "text": "Runoff", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 41,
+                    "question": "What makes it possible for the image formed by a mirror to be seen from far away?",
+                    "answerOptions": [
+                        { "text": "The mirror is curved.", "isCorrect": false },
+                        { "text": "The light is absorbed.", "isCorrect": false },
+                        { "text": "The reflected light travels to your eye.", "isCorrect": true },
+                        { "text": "The light travels in waves.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 42,
+                    "question": "What is the reason a white or shiny surface reflects light?",
+                    "answerOptions": [
+                        { "text": "It absorbs light and heat waves.", "isCorrect": false },
+                        { "text": "It absorbs all light frequencies.", "isCorrect": false },
+                        { "text": "It reflects all the light that shines onto it.", "isCorrect": true },
+                        { "text": "It only reflects the green part of the spectrum.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 43,
+                    "question": "What is the area outside of Earth and the Atmosphere called?",
+                    "answerOptions": [
+                        { "text": "The Ozone Layer", "isCorrect": false },
+                        { "text": "Outer Space", "isCorrect": true },
+                        { "text": "The Moon's Orbit", "isCorrect": false },
+                        { "text": "The Thermosphere", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 44,
+                    "question": "What is a luminous object?",
+                    "answerOptions": [
+                        { "text": "An object that reflects light.", "isCorrect": false },
+                        { "text": "An object that is transparent.", "isCorrect": false },
+                        { "text": "An object that gives off (emits) light from its own source.", "isCorrect": true },
+                        { "text": "An object that absorbs light.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 45,
+                    "question": "What happens to the image formed on a pinhole camera screen?",
+                    "answerOptions": [
+                        { "text": "It is magnified.", "isCorrect": false },
+                        { "text": "It is upright.", "isCorrect": false },
+                        { "text": "It is inverted (upside down).", "isCorrect": true },
+                        { "text": "It is blurred completely.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 46,
+                    "question": "The equator divides the Earth into the Northern and Southern...",
+                    "answerOptions": [
+                        { "text": "Continents", "isCorrect": false },
+                        { "text": "Hemispheres", "isCorrect": true },
+                        { "text": "Poles", "isCorrect": false },
+                        { "text": "Oceans", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 47,
+                    "question": "What is the key word for light that is scattered?",
+                    "answerOptions": [
+                        { "text": "Light that reflects in the same direction.", "isCorrect": false },
+                        { "text": "Light that reflects in different directions, with no regular pattern.", "isCorrect": true },
+                        { "text": "Light that has been absorbed.", "isCorrect": false },
+                        { "text": "Light that travels through a medium.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 48,
+                    "question": "Which of these is NOT a life process that requires energy?",
+                    "answerOptions": [
+                        { "text": "Movement", "isCorrect": false },
+                        { "text": "Breathing", "isCorrect": false },
+                        { "text": "Sleep", "isCorrect": true },
+                        { "text": "Reproduction", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 49,
+                    "question": "What is the main mixture of gases in the atmosphere?",
+                    "answerOptions": [
+                        { "text": "Only Oxygen and Water Vapour.", "isCorrect": false },
+                        { "text": "Only Carbon Dioxide and Nitrogen.", "isCorrect": false },
+                        { "text": "Oxygen, Carbon Dioxide, and Water Vapour.", "isCorrect": true },
+                        { "text": "Only Oxygen.", "isCorrect": false }
+                    ]
+                },
+                {
+                    "questionNumber": 50,
+                    "question": "Which of the following describes the shape of Planet Earth?",
+                    "answerOptions": [
+                        { "text": "Flat like a plate.", "isCorrect": false },
+                        { "text": "Square shaped.", "isCorrect": false },
+                        { "text": "A planet, ball shaped, like a sphere.", "isCorrect": true },
+                        { "text": "Cone shaped.", "isCorrect": false }
+                    ]
+                }
+            ]
+        };
+
+        const quizEl = document.getElementById('quiz');
+        const submitBtn = document.getElementById('submit');
+        const resultsEl = document.getElementById('results');
+
+        function buildQuiz() {
+            const output = [];
+            quizData.questions.forEach((currentQuestion, questionNumber) => {
+                const options = [];
+                currentQuestion.answerOptions.forEach((option, optionIndex) => {
+                    options.push(
+                        `<li data-question="${questionNumber}" data-option="${optionIndex}">${option.text}</li>`
+                    );
+                });
+                output.push(
+                    `<div class="question-wrapper">
+                        <div class="question">${currentQuestion.questionNumber}. ${currentQuestion.question}</div>
+                        <ul class="options">${options.join('')}</ul>
+                    </div>`
+                );
+            });
+            quizEl.innerHTML = output.join('');
+            
+            const optionsEl = quizEl.querySelectorAll('.options li');
+            optionsEl.forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionNumber = this.dataset.question;
+                    const allOptionsForQuestion = quizEl.querySelectorAll(`.options li[data-question="${questionNumber}"]`);
+                    allOptionsForQuestion.forEach(el => el.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        }
+
+        function showResults() {
+            let score = 0;
+            quizData.questions.forEach((currentQuestion, questionNumber) => {
+                const selectedOptionEl = quizEl.querySelector(`.options li.selected[data-question="${questionNumber}"]`);
+                
+                // Get the index of the selected option if one was chosen
+                const selectedOptionIndex = selectedOptionEl ? selectedOptionEl.dataset.option : null;
+                const correctOptionIndex = currentQuestion.answerOptions.findIndex(opt => opt.isCorrect);
+                const correctOptionEl = quizEl.querySelector(`.options li[data-question="${questionNumber}"][data-option="${correctOptionIndex}"]`);
+
+                // Highlight the correct answer
+                if (correctOptionEl) {
+                    correctOptionEl.classList.add('correct-answer');
+                }
+
+                if (selectedOptionEl) {
+                    const isCorrect = currentQuestion.answerOptions[selectedOptionIndex].isCorrect;
+
+                    if (isCorrect) {
+                        score++;
+                    } else {
+                        selectedOptionEl.classList.add('incorrect-selection');
+                    }
+                }
+            });
+
+            resultsEl.innerHTML = `<span class="${score > (quizData.questions.length / 2) ? 'correct' : 'incorrect'}">You got **${score}** out of **${quizData.questions.length}** questions correct.</span>`;
+            submitBtn.style.display = 'none';
+        }
+
+        buildQuiz();
+        submitBtn.addEventListener('click', showResults);
+    </script>
+</body>
+</html>
